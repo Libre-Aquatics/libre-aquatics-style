@@ -1,0 +1,38 @@
+name: Release
+
+# Publishes to npm with trusted publishing (OIDC): no npm token is stored anywhere.
+# npm generates provenance automatically. On npmjs.com, the package's trusted publisher
+# must name this repository and this exact file name, release.yml, and must allow
+# "npm publish". See docs.npmjs.com/trusted-publishers.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # Required for OIDC
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false # never cache in release builds
+      - name: Tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
+            echo "Release tag ${GITHUB_REF_NAME} does not match package.json version v${version}." >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run check
+      - run: npm publish

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:" />
+    <title>@libre-aquatics/style demo</title>
+    <link rel="icon" href="../assets/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../dist/tokens.css" />
+    <link rel="stylesheet" href="../dist/base.css" />
+    <link rel="stylesheet" href="../dist/print.css" />
+    <!-- The same print rules, unwrapped, switched on by "Print preview". -->
+    <link rel="stylesheet" href="../src/css/print.css" media="not all" id="print-preview" />
+    <link rel="stylesheet" href="demo.css" />
+    <script src="demo.js" defer></script>
+  </head>
+  <body>
+    <a class="la-skip-link" href="#main">Skip to content</a>
+    <header class="demo-bar la-no-print">
+      <img src="../assets/logo.svg" width="28" height="28" alt="" />
+      <strong class="demo-brand">Libre Aquatics style</strong>
+      <span class="demo-spacer"></span>
+      <label class="demo-theme">
+        Theme
+        <select id="theme">
+          <option value="">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <button type="button" id="preview" aria-pressed="false">Print preview</button>
+      <button type="button" id="print">Print</button>
+    </header>
+
+    <main id="main" class="demo-main">
+      <h1>@libre-aquatics/style</h1>
+      <p>
+        Every element on this page uses only <code>tokens.css</code>, <code>base.css</code> and
+        <code>print.css</code>. Switch the theme, try <kbd>Tab</kbd> for focus rings, or open the
+        print preview. Nothing here loads from the network.
+      </p>
+
+      <h2>Colours</h2>
+      <p class="la-hint">
+        Values come from the active theme. Run <code>npm run check:contrast</code> for ratios.
+      </p>
+      <ul class="demo-swatches" id="swatches"></ul>
+
+      <h2>Type</h2>
+      <h3>Heading three</h3>
+      <h4>Heading four</h4>
+      <p>
+        Body text in the sans stack. <a href="#main">A link in running text</a>, a
+        <a href="https://example.org/">visited-style external link</a>, <small>small print</small>,
+        <span class="la-muted">muted text</span>, <code>inline code</code> and <kbd>Ctrl</kbd>.
+      </p>
+      <p>
+        <span class="la-ok">Saved.</span> <span class="la-warn">Seed time missing.</span>
+        <span class="la-error">Lane 4 has two swimmers.</span>
+      </p>
+      <blockquote>A quotation, set off with a rule.</blockquote>
+      <pre><code>npm install @libre-aquatics/style</code></pre>
+
+      <h2>Buttons</h2>
+      <p class="demo-row">
+        <button type="button">Default</button>
+        <button type="button" class="la-button-primary">Primary</button>
+        <a class="la-button" href="#main">Link as button</a>
+        <button type="button" disabled>Disabled</button>
+      </p>
+
+      <h2>Forms</h2>
+      <form class="demo-form" action="#main">
+        <fieldset>
+          <legend>Entry</legend>
+          <p>
+            <label for="name">Swimmer</label><br />
+            <input id="name" type="text" placeholder="Last, First" />
+          </p>
+          <p>
+            <label for="event">Event</label><br />
+            <select id="event">
+              <option>50 Free</option>
+              <option>100 Back</option>
+            </select>
+          </p>
+          <p>
+            <label for="seed">Seed time</label><br />
+            <input
+              id="seed"
+              type="text"
+              value="31.5x"
+              aria-invalid="true"
+              aria-describedby="seed-hint"
+            />
+            <br /><span id="seed-hint" class="la-hint la-error"
+              >Use mm:ss.hh, for example 31.50.</span
+            >
+          </p>
+          <p>
+            <label for="notes">Notes</label><br />
+            <textarea id="notes"></textarea>
+          </p>
+          <p>
+            <input id="relay" type="checkbox" checked /> <label for="relay">Relay only</label>
+            <input id="scy" type="radio" name="course" checked /> <label for="scy">SCY</label>
+            <input id="lcm" type="radio" name="course" /> <label for="lcm">LCM</label>
+          </p>
+          <p><button type="submit">Save entry</button></p>
+        </fieldset>
+      </form>
+
+      <h2 class="la-page-break">Heat sheet</h2>
+      <p class="la-print-only">This line shows only in print.</p>
+      <div class="la-columns-2">
+        <div class="la-keep-together">
+          <div class="la-table-scroll">
+            <table>
+              <caption>
+                Event 1, Girls 10 &amp; Under 50 Free, Heat 1 of 2
+              </caption>
+              <thead>
+                <tr>
+                  <th class="la-num">Lane</th>
+                  <th>Name</th>
+                  <th>Team</th>
+                  <th class="la-num">Seed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="la-num">1</td>
+                  <td>Swimmer A</td>
+                  <td>Team 1</td>
+                  <td class="la-num">41.20</td>
+                </tr>
+                <tr>
+                  <td class="la-num">2</td>
+                  <td>Swimmer B</td>
+                  <td>Team 2</td>
+                  <td class="la-num">38.07</td>
+                </tr>
+                <tr>
+                  <td class="la-num">3</td>
+                  <td>Swimmer C</td>
+                  <td>Team 1</td>
+                  <td class="la-num">36.51</td>
+                </tr>
+                <tr>
+                  <td class="la-num">4</td>
+                  <td>Swimmer D</td>
+                  <td>Team 2</td>
+                  <td class="la-num">1:01.11</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="la-keep-together">
+          <div class="la-table-scroll">
+            <table>
+              <caption>
+                Event 1, Heat 2 of 2
+              </caption>
+              <thead>
+                <tr>
+                  <th class="la-num">Lane</th>
+                  <th>Name</th>
+                  <th>Team</th>
+                  <th class="la-num">Seed</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="la-num">1</td>
+                  <td>Swimmer E</td>
+                  <td>Team 1</td>
+                  <td class="la-num">35.90</td>
+                </tr>
+                <tr>
+                  <td class="la-num">2</td>
+                  <td>Swimmer F</td>
+                  <td>Team 2</td>
+                  <td class="la-num">34.44</td>
+                </tr>
+                <tr>
+                  <td class="la-num">3</td>
+                  <td>Swimmer G</td>
+                  <td>Team 1</td>
+                  <td class="la-num">33.02</td>
+                </tr>
+                <tr>
+                  <td class="la-num">4</td>
+                  <td>Swimmer H</td>
+                  <td>Team 2</td>
+                  <td class="la-num">NT</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <h2>Side by side</h2>
+      <p class="la-hint">
+        A <code>data-theme</code> attribute on any element scopes a theme to it.
+      </p>
+      <div class="demo-pair la-no-print">
+        <div class="demo-panel" data-theme="light">
+          <strong>Light</strong>
+          <p>Text, <span class="la-muted">muted</span>, <a href="#main">link</a>.</p>
+          <button type="button" class="la-button-primary">Primary</button>
+        </div>
+        <div class="demo-panel" data-theme="dark">
+          <strong>Dark</strong>
+          <p>Text, <span class="la-muted">muted</span>, <a href="#main">link</a>.</p>
+          <button type="button" class="la-button-primary">Primary</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

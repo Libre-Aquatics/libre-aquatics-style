@@ -1,0 +1,90 @@
+{
+  "name": "@libre-aquatics/style",
+  "version": "0.1.0",
+  "description": "Shared design tokens, base CSS, print CSS and lint configs for Libre Aquatics projects.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Libre-Aquatics/libre-aquatics-style.git"
+  },
+  "homepage": "https://github.com/Libre-Aquatics/libre-aquatics-style#readme",
+  "bugs": "https://github.com/Libre-Aquatics/libre-aquatics-style/issues",
+  "keywords": [
+    "design-tokens",
+    "css",
+    "libre-aquatics"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./base.css": "./dist/base.css",
+    "./print.css": "./dist/print.css",
+    "./eslint": "./config/eslint.js",
+    "./prettier": "./config/prettier.js",
+    "./tsconfig.json": "./config/tsconfig.json",
+    "./logo.svg": "./assets/logo.svg",
+    "./favicon.ico": "./assets/favicon.ico",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "config",
+    "assets",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "lint": "eslint . && prettier --check . && tsc -p test",
+    "format": "prettier --write .",
+    "check": "npm run build && npm run lint && npm run check:contrast",
+    "prepack": "npm run build"
+  },
+  "prettier": "./config/prettier.js",
+  "peerDependencies": {
+    "@eslint/js": ">=9",
+    "eslint": ">=9",
+    "globals": ">=15",
+    "prettier": ">=3",
+    "typescript": ">=5.5",
+    "typescript-eslint": ">=8"
+  },
+  "peerDependenciesMeta": {
+    "@eslint/js": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "globals": {
+      "optional": true
+    },
+    "prettier": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    },
+    "typescript-eslint": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

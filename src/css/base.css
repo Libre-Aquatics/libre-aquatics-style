@@ -1,0 +1,336 @@
+/* Libre Aquatics base styles: text, links, buttons, forms, tables and focus.
+   Needs tokens.css loaded first. Element rules use :where() so they carry no
+   specificity, and any app style overrides them without !important. */
+
+/* ---- Page ----------------------------------------------------------------- */
+:where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(html) {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+:where(body) {
+  margin: 0;
+  font-family: var(--la-font-sans);
+  font-size: var(--la-size-base);
+  line-height: var(--la-leading-body);
+  color: var(--la-color-fg);
+  background: var(--la-color-bg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--la-color-accent) 25%, transparent);
+}
+
+/* ---- Text ----------------------------------------------------------------- */
+:where(h1, h2, h3, h4, h5, h6) {
+  margin: 1.5em 0 0.5em;
+  line-height: var(--la-leading-tight);
+  font-weight: var(--la-weight-bold);
+}
+
+:where(h1, h2) {
+  font-family: var(--la-font-serif);
+  font-weight: var(--la-weight-normal);
+  border-bottom: 1px solid var(--la-color-border);
+  padding-bottom: 0.15em;
+}
+
+:where(h1) {
+  font-size: var(--la-size-2xl);
+}
+
+:where(h2) {
+  font-size: var(--la-size-xl);
+}
+
+:where(h3) {
+  font-size: var(--la-size-lg);
+}
+
+:where(h4, h5, h6) {
+  font-size: var(--la-size-base);
+}
+
+:where(p, ul, ol, dl, blockquote, pre, table, figure) {
+  margin: 0 0 1em;
+}
+
+:where(small, .la-muted) {
+  color: var(--la-color-muted);
+}
+
+:where(small) {
+  font-size: var(--la-size-sm);
+}
+
+:where(code, kbd, samp, pre) {
+  font-family: var(--la-font-mono);
+  font-size: 0.875em;
+}
+
+:where(code, kbd) {
+  padding: 0 0.25em;
+  background: var(--la-color-panel);
+  border: 1px solid var(--la-color-divider);
+  border-radius: var(--la-radius-sm);
+}
+
+:where(pre) {
+  padding: var(--la-space-3);
+  overflow-x: auto;
+  background: var(--la-color-panel);
+  border: 1px solid var(--la-color-divider);
+  border-radius: var(--la-radius-sm);
+}
+
+:where(pre code) {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+:where(blockquote) {
+  padding-left: var(--la-space-4);
+  border-left: 4px solid var(--la-color-border);
+  color: var(--la-color-muted);
+}
+
+:where(hr) {
+  height: 0;
+  margin: var(--la-space-6) 0;
+  border: 0;
+  border-top: 1px solid var(--la-color-border);
+}
+
+:where(img, svg, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---- Links ---------------------------------------------------------------- */
+:where(a) {
+  color: var(--la-color-link);
+  text-decoration: none;
+}
+
+:where(a:visited) {
+  color: var(--la-color-visited);
+}
+
+:where(a:hover) {
+  text-decoration: underline;
+}
+
+/* Links inside running text stay underlined, so colour is never the only cue. */
+:where(p, li, dd, td, blockquote) :where(a) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* ---- Buttons -------------------------------------------------------------- */
+:where(button, .la-button, input:is([type="button"], [type="submit"], [type="reset"])) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--la-space-2);
+  min-height: 2rem;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-weight: var(--la-weight-bold);
+  line-height: var(--la-leading-tight);
+  color: var(--la-color-fg);
+  text-decoration: none;
+  background: var(--la-color-panel);
+  border: 1px solid var(--la-color-border-control);
+  border-radius: var(--la-radius-sm);
+  cursor: pointer;
+}
+
+:where(button, .la-button, input:is([type="button"], [type="submit"], [type="reset"])):hover {
+  background: var(--la-color-bg);
+  border-color: var(--la-color-fg);
+}
+
+:where(.la-button-primary, button[type="submit"], input[type="submit"]) {
+  color: var(--la-color-on-accent);
+  background: var(--la-color-accent);
+  border-color: var(--la-color-accent);
+}
+
+:where(.la-button-primary, button[type="submit"], input[type="submit"]):hover {
+  color: var(--la-color-on-accent);
+  background: var(--la-color-accent-hover);
+  border-color: var(--la-color-accent-hover);
+}
+
+:where(button, .la-button, input):disabled,
+:where(.la-button)[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---- Forms ---------------------------------------------------------------- */
+:where(label) {
+  font-weight: var(--la-weight-bold);
+}
+
+:where(
+  input:not(
+    [type="button"],
+    [type="submit"],
+    [type="reset"],
+    [type="checkbox"],
+    [type="radio"],
+    [type="range"],
+    [type="color"],
+    [type="file"]
+  ),
+  select,
+  textarea
+) {
+  min-height: 2rem;
+  padding: 0.3rem 0.5rem;
+  font: inherit;
+  color: var(--la-color-fg);
+  background: var(--la-color-bg);
+  border: 1px solid var(--la-color-border-control);
+  border-radius: var(--la-radius-sm);
+}
+
+:where(textarea) {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+:where(input, select, textarea)::placeholder {
+  color: var(--la-color-muted);
+  opacity: 1;
+}
+
+:where(input[type="checkbox"], input[type="radio"], input[type="range"], progress) {
+  accent-color: var(--la-color-accent);
+}
+
+:where(fieldset) {
+  margin: 0 0 1em;
+  padding: var(--la-space-3) var(--la-space-4);
+  border: 1px solid var(--la-color-border);
+  border-radius: var(--la-radius-sm);
+}
+
+:where(legend) {
+  padding: 0 var(--la-space-1);
+  font-weight: var(--la-weight-bold);
+}
+
+:where([aria-invalid="true"]) {
+  border-color: var(--la-color-error);
+}
+
+:where(.la-hint) {
+  font-size: var(--la-size-sm);
+  color: var(--la-color-muted);
+}
+
+:where(.la-ok) {
+  color: var(--la-color-ok);
+}
+
+:where(.la-warn) {
+  color: var(--la-color-warn);
+}
+
+:where(.la-error) {
+  color: var(--la-color-error);
+}
+
+/* ---- Tables --------------------------------------------------------------- */
+/* Times and scores line up: every table uses tabular figures. */
+:where(table) {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(th, td) {
+  padding: 0.3rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+  border: 1px solid var(--la-color-border);
+}
+
+:where(th) {
+  font-weight: var(--la-weight-bold);
+  background: var(--la-color-panel);
+}
+
+:where(caption) {
+  padding-bottom: var(--la-space-2);
+  font-weight: var(--la-weight-bold);
+  text-align: left;
+}
+
+:where(.la-num) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+:where(.la-table-scroll) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* ---- Focus ---------------------------------------------------------------- */
+/* One ring for every focusable element (WCAG 2.4.7). */
+:focus-visible {
+  outline: var(--la-focus-width) solid var(--la-color-focus);
+  outline-offset: var(--la-focus-offset);
+}
+
+:where(input, select, textarea):focus-visible {
+  outline-offset: 0;
+}
+
+/* ---- Helpers -------------------------------------------------------------- */
+.la-visually-hidden:not(:focus, :active) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shown only on paper; print.css reveals it. */
+.la-print-only {
+  display: none;
+}
+
+.la-skip-link {
+  position: absolute;
+  top: var(--la-space-2);
+  left: -9999px;
+  z-index: 100;
+  padding: var(--la-space-2) var(--la-space-4);
+  color: var(--la-color-link);
+  background: var(--la-color-bg);
+  border: 1px solid var(--la-color-border);
+}
+
+.la-skip-link:focus {
+  left: var(--la-space-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

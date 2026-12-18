@@ -1,0 +1,129 @@
+/* Libre Aquatics print basics for heat sheets, results and reports.
+   The build wraps this file in @media print, so importing dist/print.css never
+   changes the screen. Load it after tokens.css and base.css. */
+
+@page {
+  size: auto;
+  margin: 12mm 10mm;
+}
+
+/* Black on white whatever theme is on screen. The :not(#la-print) raises
+   specificity above the dark-theme blocks without !important. */
+:root:not(#la-print),
+[data-theme]:not(#la-print) {
+  --la-color-bg: #ffffff;
+  --la-color-panel: #f2f2f2;
+  --la-color-titlebar: #f2f2f2;
+  --la-color-fg: #000000;
+  --la-color-muted: #404040;
+  --la-color-link: #000000;
+  --la-color-visited: #000000;
+  --la-color-divider: #bfbfbf;
+  --la-color-border: #808080;
+  --la-color-border-control: #000000;
+  --la-color-accent: #000000;
+  --la-color-on-accent: #ffffff;
+  color-scheme: light;
+}
+
+body {
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #000000;
+  background: #ffffff;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+h1 {
+  font-size: 16pt;
+}
+
+h2 {
+  font-size: 13pt;
+}
+
+h3,
+h4 {
+  font-size: 11pt;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin-top: 0.8em;
+  break-after: avoid;
+}
+
+p,
+li {
+  orphans: 3;
+  widows: 3;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* Hide controls and anything marked as screen-only. */
+nav,
+button,
+.la-button,
+.la-no-print,
+[data-print="hide"] {
+  display: none !important;
+}
+
+.la-print-only {
+  display: revert !important;
+}
+
+/* Tables: header rows repeat on every page and rows never split. */
+table {
+  width: 100%;
+  font-size: 9pt;
+}
+
+th,
+td {
+  padding: 0.15rem 0.35rem;
+  border-color: #808080;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tfoot {
+  display: table-footer-group;
+}
+
+tr,
+img,
+figure,
+.la-keep-together {
+  break-inside: avoid;
+}
+
+/* Heat sheets: one heat per .la-keep-together block, laid out in columns. */
+.la-columns-2 {
+  column-count: 2;
+  column-gap: 8mm;
+}
+
+.la-columns-3 {
+  column-count: 3;
+  column-gap: 6mm;
+}
+
+.la-page-break {
+  break-before: page;
+}
+
+/* Opt-in: print the address after external links in documents. */
+.la-print-urls a[href^="http"]::after {
+  content: " (" attr(href) ")";
+  font-size: 0.85em;
+  word-break: break-all;
+}
